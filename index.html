@@ -13,6 +13,9 @@
 [hidden]{display:none!important}.viewnav{display:flex;gap:8px;padding-bottom:14px;margin-bottom:22px;border-bottom:1px solid var(--border)}.viewbutton[aria-pressed=true]{background:var(--gold);color:#252018;font-weight:750;border-color:var(--gold)}.trainer-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}.trainer-filters .field{margin:0}.trainer-toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:12px 0}.trainer-table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--panel)}.trainer-table{border-collapse:collapse;width:100%;font-size:14px}.trainer-table th{color:var(--muted);font-size:12px;text-align:left;text-transform:uppercase;letter-spacing:.035em;background:var(--panel2);white-space:nowrap}.trainer-table th,.trainer-table td{padding:11px 13px;border-bottom:1px solid var(--border);vertical-align:top}.trainer-table tr:last-child td{border-bottom:0}.trainer-table td:first-child{min-width:145px}.trainer-table .tn{font-weight:700;font-size:15px;color:var(--text)}.trainer-table .rank{font-weight:700;color:var(--gold);white-space:nowrap}.trainer-table .sub{color:var(--muted);font-size:12px;display:block;margin-top:3px}.trainer-table small{font-size:12px}.zone-trainers{padding:10px 16px;border-top:1px solid var(--border);font-size:13px;color:var(--muted)}.zone-trainers summary{cursor:pointer;color:var(--green);font-weight:650}.zone-trainers ul{padding-left:18px;margin:8px 0}.zone-trainers li{padding:3px 0}.zone-trainers button{padding:5px 9px;font-size:12px}.rank-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}.rank-guide{background:var(--panel);padding:10px 12px;border:1px solid var(--border);border-radius:7px;color:var(--muted);font-size:12px}.rank-guide strong{display:block;color:var(--gold);font-size:15px}.trainer-sources{margin-top:16px;color:var(--muted);font-size:13px}
 @media(max-width:750px){.trainer-filters,.rank-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.trainer-table-wrap{overflow:visible;border:0;background:transparent}.trainer-table thead{display:none}.trainer-table,.trainer-table tbody,.trainer-table tr,.trainer-table td{display:block;width:100%}.trainer-table tr{background:var(--panel);border:1px solid var(--border);margin-bottom:10px;border-radius:9px;padding:2px 12px}.trainer-table td{border:0;padding:6px 0}.trainer-table td[data-label]:before{content:attr(data-label) ": ";font-size:11px;text-transform:uppercase;color:var(--muted);font-weight:650}.trainer-table td:first-child{padding-top:11px;border-bottom:1px solid var(--border)}.trainer-table td:last-child{padding-bottom:11px}.trainer-table td:first-child:before{display:none}}
 @media print{.viewnav,.trainer-filters,.trainer-toolbar,.trainer-search,.zone-trainers button{display:none!important}.trainer-table-wrap{overflow:visible}.trainer-table{font-size:8pt}.trainer-table td,.trainer-table th{padding:5px 6px}.trainer-table tr{break-inside:avoid}.rank-grid{gap:4px}.rank-guide{padding:4px;font-size:8pt}.trainer-table .tn{font-size:9pt}.trainer-table .sub{font-size:7pt}.trainer-sources{font-size:8pt}}
+.skill-summary{border:1px solid #52654c;border-left:3px solid var(--green);background:var(--panel);padding:10px 13px;border-radius:8px;color:var(--muted);font-size:13px;margin:0 0 14px}.skill-summary strong{color:var(--green)}.other-resources{margin-top:8px;font-size:12px;color:var(--muted)}.other-resources summary{cursor:pointer;color:var(--muted);margin-bottom:5px}.other-resources .token{opacity:.78}.skill-match-note{font-size:12px;color:var(--green);margin-top:4px}.skill-summary strong{font-weight:750}
+.skill-group-label{font-size:12px!important;font-weight:750;text-transform:none!important;letter-spacing:0!important;display:block;color:var(--green)!important;margin:2px 0 4px!important}.skill-group-label.next-label{color:var(--gold)!important;margin-top:10px!important}.token.upcoming{border-style:dashed;border-color:#8a754e;background:#3b372c;color:#d9c7a5}.token.upcoming .skill{color:var(--gold)}.skill-group{margin:4px 0 6px}.upcoming-section{margin-top:24px;padding:18px;border:1px solid #796544;background:var(--panel);border-radius:10px}.upcoming-section h2{font:700 23px Georgia,serif;color:var(--gold);margin:0 0 5px}.upcoming-section p{font-size:13px;margin:0 0 14px}.upcoming-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:9px}.upcoming-card{background:var(--shade);border:1px solid var(--border);border-radius:7px;padding:11px}.upcoming-card h3{font-size:15px;margin:0 0 4px}.upcoming-card .sub{font-size:12px;color:var(--muted);margin-bottom:5px}.fish-status{display:block;border:1px solid var(--border);padding:6px 8px;border-radius:6px;margin:5px 0;color:var(--muted);font-size:12px}.fish-status.reliable{color:var(--green);border-color:#536b56}.fish-status.partial,.fish-status.locked{color:var(--gold);border-color:#796544}.fish-thresholds{font-size:12px;color:var(--muted);margin-bottom:4px}
+@media print{.upcoming-section{break-inside:avoid}.token.upcoming{background:#fff;color:#493518}.skill-group-label.next-label{color:var(--gold)!important}}
 </style>
 </head>
 <body>
@@ -25,7 +28,12 @@
 <div class="field"><label for="level">Character level</label><input id="level" type="number" min="1" max="60" placeholder="Any level"><p class="field-note">Matches the questing range.</p></div>
 <div class="field"><label for="faction">Quest faction</label><select id="faction"><option value="">All factions</option><option value="A">Alliance + contested</option><option value="H">Horde + contested</option><option value="C">Contested / both</option></select></div>
 <div class="field"><label for="profession">Gathering profession</label><select id="profession"><option value="">All professions</option><option value="ore">Mining</option><option value="herbs">Herbalism</option><option value="leather">Skinning</option><option value="fish">Fishing</option></select></div>
-<div class="field" id="skillField" hidden><label for="skill">Gathering skill</label><input id="skill" type="number" min="1" max="375" placeholder="Any skill"><p class="field-note" id="skillNote">Shows zones with at least one accessible node.</p></div>
+<div class="field" id="skillField" hidden><label for="skill">Current gathering skill</label><input id="skill" type="number" min="1" max="375" placeholder="Any skill">
+<div id="skillFocusField" hidden style="margin-top:10px"><label for="skillFocus">Skill focus</label><select id="skillFocus"><option value="50" selected>Up to 50 points below current</option><option value="25">Up to 25 points below current</option><option value="75">Up to 75 points below current</option><option value="all">All accessible resources</option><option value="custom">Custom skill range</option></select></div>
+<div id="minSkillField" hidden style="margin-top:10px"><label for="minSkill">Minimum resource skill</label><input id="minSkill" type="number" min="1" max="375" placeholder="Optional minimum"></div>
+<div id="upcomingField" hidden style="margin-top:10px"><label for="upcomingRange">Upcoming resource preview</label><select id="upcomingRange"><option value="25" selected>Next 25 skill points</option><option value="50">Next 50 skill points</option><option value="10">Next 10 skill points</option><option value="0">Hide upcoming</option></select></div>
+<div id="fishingControls" hidden style="margin-top:10px"><label for="fishGoal">Fishing goal</label><select id="fishGoal"><option value="all">All fishable waters</option><option value="level">Level fishing — reliable catches</option></select><label for="fishBonus" style="margin-top:10px">Bonus fishing skill</label><input id="fishBonus" type="number" min="0" max="200" placeholder="+0 from gear / lure"><p class="field-note">Enter combined pole, lure, gear and food bonuses.</p></div>
+<p class="field-note" id="skillNote">Enter your skill to narrow results to relevant resources.</p></div>
 <div class="field" id="resourceField"><label for="resource">Specific resource</label><select id="resource"><option value="">Any resource</option></select></div>
 <div class="field"><label for="kind">Notables</label><select id="kind"><option value="">All notables</option><option>Dungeon</option><option>Raid</option><option>PvP</option><option>Trainer</option><option>Vendor</option><option>Event</option></select></div>
 <div class="field"><label for="sort">Sort zones</label><select id="sort"><option value="level">Quest level (low to high)</option><option value="high">Quest level (high to low)</option><option value="name">Name (A–Z)</option></select></div>
@@ -36,9 +44,10 @@
 <button class="tab" data-region="" aria-pressed="true">All zones</button><button class="tab" data-region="K" aria-pressed="false">Kalimdor</button><button class="tab" data-region="E" aria-pressed="false">Eastern Kingdoms</button><button class="tab" data-region="Z" aria-pressed="false">Zephras Isle</button>
 </nav>
 <div class="topline"><div class="search"><input id="search" type="search" aria-label="Search zones, resources and notables" placeholder="Search zones, herbs, ores, dungeons, trainers…"></div><span class="count" id="count" role="status"></span></div>
-<div class="note"><strong>Data notes:</strong> Questing and Group Finder ranges are Forever-specific guide estimates and client data. Most older gathering locations are Classic-based, not exhaustive live spawn confirmations. New-zone resources are based on reported Forever finds. Skinning ranges are estimates from typical beast levels. Flight counts include faction-exclusive stops and list shared stops separately.</div>
+<div class="note"><strong>Data notes:</strong> Questing and Group Finder ranges are Forever-specific guide estimates and client data. Most older gathering locations are Classic-based, not exhaustive live spawn confirmations. New-zone resources are based on reported Forever finds. Skinning ranges are estimates from typical beast levels. Skill focus separates resources you can gather now from upcoming resources, using required skill rather than guaranteed skill-up colors. Fishing has reported cast and reliable-catch thresholds; special waters can differ. Flight counts include faction-exclusive stops and list shared stops separately.</div>
 <div class="print-title" id="printTitle"></div>
-<div id="list" class="list" aria-live="polite"></div>
+<div id="skillSummary" class="skill-summary" role="status" hidden></div><div id="list" class="list" aria-live="polite"></div>
+<section id="upcomingSection" class="upcoming-section" hidden><h2 id="upcomingTitle">Coming up</h2><p id="upcomingDescription" class="muted"></p><div id="upcomingList" class="upcoming-list"></div></section>
 <details class="reference"><summary>Gathering skill quick reference</summary><div id="legend" class="legend-grid"></div><p class="field-note">Skinning: level 10 or less = skill 1; level 11–20 = (beast level − 10) × 10; above level 20 = beast level × 5 (Classic rule, estimated for Forever). A tool or buff can modify effective skill. Exact beasts and loot vary.</p><p class="field-note">Forever scarce materials are bonus drops, not separate nodes: Pyrite, Bauxite, Pitchblende; Frilled Lichen, Rosecap, Stranglevine; Pristine Leather, Pristine Hide and Pristine Scale. Check the source below for reported drop tiers.</p></details>
 <details class="sources" id="sources"><summary>Sources &amp; how to interpret this guide</summary>
 <p>Updated December 17, 2026. This is an independent fan reference for Blizzard's World of Warcraft: Forever, not a guide for Retail, Vanilla or another Classic ruleset. Not a live API feed. Quest ranges are practical estimates from ForeverDB, with the broader Group Finder band from Bind on Forever; Shen'dralas is based on quest levels and cities do not have a quest band. City flight paths are assigned to the city entry, so they are not double-counted in the surrounding zone. Separate A/H masters at the same hub are counted under their factions. Neutral = one shared stop. Moonglade includes restricted routes; Plaguelands tower-only flights and battleground-only points are excluded. A dash means no regular node/resource known; a question mark means insufficient evidence. Notables are curated, not every vendor or trainer. The zone directory covers all 50 main entries on the Forever world map: 42 leveling zones, Moonglade, Deadwind Pass and six capitals. Subzones and instances are not separate map entries. The Profession trainers tab includes rank-specific trainer, book and quest locations. Skinning material estimates use broad Classic level bands and common specialty drops. Fishing entries are selected catches/pools, not full loot tables. For older zones, even familiar nodes can move or change in Forever. New source reports are not guarantees of completeness. Counts, fresh spawns and NPC availability may change after patches.</p>
@@ -49,7 +58,7 @@
 <li><a href="https://forevermastery.com/en/professions/mining" target="_blank" rel="noopener">Forever Mastery: mining</a>, <a href="https://forevermastery.com/en/professions/herbalism" target="_blank" rel="noopener">herbalism</a>, <a href="https://forevermastery.com/en/professions/skinning" target="_blank" rel="noopener">skinning</a> and <a href="https://forevermastery.com/en/professions/fishing" target="_blank" rel="noopener">fishing</a> (client skill values; Classic spawn/loot baseline).</li>
 <li><a href="https://www.warcrafttavern.com/forever/guides/mining/" target="_blank" rel="noopener">Warcraft Tavern: mining</a>, <a href="https://www.warcrafttavern.com/forever/guides/herbalism/" target="_blank" rel="noopener">herbalism</a> and <a href="https://www.warcrafttavern.com/forever/guides/skinning" target="_blank" rel="noopener">skinning</a>.</li>
 <li><a href="https://www.almostgaming.com/forever/riverglades-gathering-map/" target="_blank" rel="noopener">AlmostGaming: Riverglades</a>, <a href="https://www.almostgaming.com/forever/mount-hyjal-gathering-map/" target="_blank" rel="noopener">Mount Hyjal</a>, <a href="https://www.almostgaming.com/forever/mining-guide-1-300/" target="_blank" rel="noopener">mining routes</a>, <a href="https://www.almostgaming.com/forever/scarce-materials-guide/" target="_blank" rel="noopener">scarce materials</a> (community-reported live gathering locations and bonuses).</li>
-<li><a href="https://www.icy-veins.com/wow-forever/fishing/" target="_blank" rel="noopener">Icy Veins: fishing</a>; <a href="https://www.zockify.com/forever/professions/fishing/" target="_blank" rel="noopener">Zockify: fishing pools</a>.</li>
+<li><a href="https://www.wowhead.com/forever/de/guide/professions/fishing/overview-leveling" target="_blank" rel="noopener">Wowhead: fishing cast and reliable-catch thresholds</a>; <a href="https://www.warcrafttavern.com/forever/guides/fishing-leveling/" target="_blank" rel="noopener">Warcraft Tavern: Forever fishing leveling and new-zone thresholds</a>. Minimum cast thresholds use the more conservative values where sources differ; high-skill and new-zone thresholds may vary in practice. <a href="https://www.icy-veins.com/wow-forever/fishing/" target="_blank" rel="noopener">Icy Veins: fishing</a>; <a href="https://www.zockify.com/forever/professions/fishing/" target="_blank" rel="noopener">Zockify: fishing pools</a>.</li>
 <li><a href="https://raiddex.com/en/wow-forever/guides/expert-artisan-trainers" target="_blank" rel="noopener">RaidDex: expert and artisan trainers</a>; <a href="https://wowforeverclasses.com/articles/profession-trainers-starting-zones-wow-forever" target="_blank" rel="noopener">starting-zone gathering trainers</a>.</li>
 <li><a href="https://worldofwarcraft.blizzard.com/en-us/news/24303009" target="_blank" rel="noopener">Blizzard: Forever raid overview</a>; <a href="https://worldofwarcraft.blizzard.com/en-us/news/24307308" target="_blank" rel="noopener">Blizzard: Darkspear Islands</a>.</li>
 <li><a href="https://wowforevermap.com/" target="_blank" rel="noopener">WoW Forever interactive world map</a> (its NPC/gathering overlays also use Classic baseline data). Links in entries open the general map.</li>
@@ -89,8 +98,88 @@ const skband=z=> {let b=band(z.beasts);return b?b.map(sk):null};
 const skinText=z=>{let b=skband(z);return !known(z.leather)?(z.beasts==='-'?'No regular outdoor skinning':'Unverified'):b?b[0]+'–'+b[1]+' skill (est.)':'Unverified'};
 const fishbase=z=>/^\d+;/.test(z.fish)?Number(z.fish.split(';')[0]):null;
 const known=a=>a.some(v=>v!=='?'&&v!=='—');
+// Main-zone fishing thresholds (selected water bodies can differ).
+const fishProfiles={};
+[
+ [1,25,["Dun Morogh","Durotar","Elwynn Forest","Mulgore","Teldrassil","Tirisfal Glades","Zephras Isle"]],
+ [1,75,["The Barrens","Darkshore","Darnassus","Ironforge","Loch Modan","Orgrimmar","Silverpine Forest","Stormwind City","Thunder Bluff","Undercity","Westfall"]],
+ [55,150,["Ashenvale","Duskwood","Hillsbrad Foothills","Redridge Mountains","Stonetalon Mountains","Wetlands"]],
+ [130,225,["Alterac Mountains","Arathi Highlands","Desolace","Dustwallow Marsh","Stranglethorn Vale","Swamp of Sorrows","Thousand Needles","Riverglades"]],
+ [205,300,["Azshara","Felwood","Feralas","The Hinterlands","Moonglade","Tanaris","Un'Goro Crater","Western Plaguelands"]],
+ [330,425,["Burning Steppes","Deadwind Pass","Eastern Plaguelands","Silithus","Winterspring","Mount Hyjal"]]
+].forEach(([cast,reliable,names])=>names.forEach(name=>fishProfiles[name]={cast,reliable}));
+const fishCaveats={"Azshara":"Bay of Storms, Hetaera's Clutch and Scalebeard's Cave: reported 330 cast / 425 reliable.","Feralas":"Jademir Lake: reported 330 cast / 425 reliable.","Stranglethorn Vale":"Jaguero Isle: reported 205 cast / 300 reliable.","Riverglades":"New-zone thresholds reported by community guide; verify locally.","Mount Hyjal":"New-zone thresholds reported by community guide; verify locally."};
+function fishingData(z){return fishProfiles[z.name]||null}
+function fishingText(z,w){
+ const f=fishingData(z);
+ if(!f)return '<p>'+safe(z.fish==='—'?'No regular fishing waters known':z.fish.startsWith('?')?'Skill unverified'+(z.fish.length>1?': '+z.fish.slice(2):''):z.fish)+'</p>';
+ const catches=z.name==='Ironforge'?'Forlorn Cavern waters':z.fish==='?'?'Fish and pools not yet verified':z.fish.replace(/^\d+;\s*/,'').replace(/^\?;?\s*/,'');
+ let out='<div class="fish-thresholds">Cast from <strong>'+f.cast+'</strong> · Reliable at <strong>'+f.reliable+'</strong> (reported)</div>';
+ if(w){let status=w.upper>=f.reliable?'reliable':w.upper>=f.cast?'partial':'locked';
+ let label=status==='reliable'?'Reliable catches · available now':status==='partial'?'Can fish now · +'+(f.reliable-w.upper)+' effective skill for reliable catches':'Not fishable yet · +'+(f.cast-w.upper)+' effective skill to cast';
+ out+='<span class="fish-status '+status+'">'+safe(label)+'</span>'}
+ out+='<p>'+safe(catches||'Regular fishing waters; catches unverified')+'</p>';
+ if(fishCaveats[z.name])out+='<p class="field-note">'+safe(fishCaveats[z.name])+'</p>';
+ return out;
+}
 const special=new Set(["Shen'dralas","Riverglades","Mount Hyjal","Zephras Isle"]);
 function listTokens(a,dict,css,active,skill){if(!known(a))return '<span class="'+(a.includes('?')?'missing':'muted')+'">'+(a.includes('?')?'Not verified':'No regular nodes known')+'</span>';return [...a].sort((a,b)=>(dict[a]??999)-(dict[b]??999)||a.localeCompare(b)).map(t=>'<span class="token '+css+(active&&skill!==null&&dict[t]!=null&&dict[t]<=skill?' eligible':'')+'">'+safe(t)+' <span class="skill">'+(dict[t]??'?')+'</span></span>').join('')}
+// Current character skill is the upper bound. For mining and herbalism, a
+// user-selected lower bound prevents trivial nodes from qualifying a zone.
+// The window is not a guaranteed recipe/node skill-up color threshold.
+function gatherWindow(prof){
+ const raw=$('skill').value;
+ if(!prof||raw==='')return null;
+ const base=Number(raw);
+ if(!Number.isFinite(base)||base<1)return null;
+ const bonus=prof==='fish'?Math.max(0,Number($('fishBonus').value)||0):0;
+ const upper=base+bonus;
+ const focus=prof==='fish'?'all':$('skillFocus').value;
+ let lower=1;
+ if(focus==='custom'){lower=$('minSkill').value!==''?Math.max(1,Number($('minSkill').value)):Math.max(1,upper-50)}
+ else if(focus!=='all'){lower=Math.max(1,upper-(Number(focus)||50))}
+ const ahead=(prof==='ore'||prof==='herbs')?Math.max(0,Number($('upcomingRange').value)||0):0;
+ return {lower,upper,base,bonus,focus,next:Math.max(upper,Math.min(300,upper+ahead))};
+}
+function selectedResource(z,prof,res){
+ if(!res)return true;
+ if(prof==='ore'||prof==='herbs'||prof==='leather')return z[prof].some(v=>v.toLowerCase().includes(res));
+ if(prof==='fish')return z.fish.toLowerCase().includes(res);
+ return [...z.ore,...z.herbs,...z.leather,z.fish].some(v=>v.toLowerCase().includes(res));
+}
+function matchingNodes(z,prof,w,res){
+ if(prof!=='ore'&&prof!=='herbs')return [];
+ const dict=prof==='ore'?ore:herbs;
+ return z[prof].filter(v=>!['?','—'].includes(v)&&(!res||v.toLowerCase().includes(res))&&(!w||(dict[v]!=null&&dict[v]>=w.lower&&dict[v]<=w.upper)));
+}
+function upcomingNodes(z,prof,w,res){
+ if(!w||w.lower>w.upper||w.next<=w.upper||!['ore','herbs'].includes(prof))return [];
+ const dict=prof==='ore'?ore:herbs;
+ return z[prof].filter(v=>(!res||v.toLowerCase().includes(res))&&dict[v]!=null&&dict[v]>w.upper&&dict[v]<=w.next);
+}
+function tokenGroup(values,dict,css,upcoming=false){
+ const sorted=[...values].sort((a,b)=>upcoming?dict[a]-dict[b]:dict[b]-dict[a]);
+ return sorted.map(t=>'<span class="token '+css+(upcoming?' upcoming':' eligible')+'">'+safe(t)+' <span class="skill">'+safe(dict[t])+'</span></span>').join('');
+}
+function focusedTokens(z,prof,dict,css,selected,w,res){
+ if(selected!==prof||!w)return listTokens(z[prof],dict,css,selected===prof,w?.upper??null);
+ const matches=matchingNodes(z,prof,w,res),next=upcomingNodes(z,prof,w,res);
+ const other=z[prof].filter(x=>!matches.includes(x)&&!next.includes(x));
+ const kind=prof==='herbs'?'herbs':'nodes';
+ return '<div class="skill-group"><span class="skill-group-label">Farm now · '+w.lower+'–'+w.upper+'</span>'+tokenGroup(matches,dict,css)+'</div>'+
+ (next.length?'<div class="skill-group"><span class="skill-group-label next-label">Upcoming · not yet farmable</span>'+tokenGroup(next,dict,css,true)+'</div>':'')+
+ (other.length?'<details class="other-resources"><summary>Other '+kind+' ('+other.length+')</summary>'+listTokens(other,dict,css,false,null)+'</details>':'');
+}
+function updateSkillControls(){
+ const prof=$('profession').value,w=gatherWindow(prof);
+ $('skillField').hidden=!prof;
+ $('skillFocusField').hidden=!prof||prof==='fish';
+ $('upcomingField').hidden=!(prof==='herbs'||prof==='ore');
+ $('fishingControls').hidden=prof!=='fish';
+ $('minSkillField').hidden=!(prof&&prof!=='fish'&&$('skillFocus').value==='custom');
+ const text=prof==='leather'?'Matches zones whose estimated beast skill range overlaps your focus.':prof==='fish'?'Choose all fishable waters or reliable catches for leveling.':'Only reachable nodes qualify for farm-now results; upcoming nodes appear separately.';
+ $('skillNote').textContent=w&&prof==='fish'?'Effective skill: '+w.upper+'. '+text:w&&prof!=='fish'?'Showing requirements '+w.lower+'–'+w.upper+'. '+text:text;
+}
 function updateResources(){
  const profession=$('profession').value; const current=$('resource').value; let values=[];
  if(!profession||profession==='ore')values.push(...Object.keys(ore));
@@ -100,42 +189,72 @@ function updateResources(){
  values=[...new Set(values)].sort((a,b)=>a.localeCompare(b));
  $('resource').innerHTML='<option value="">Any resource</option>'+values.map(v=>'<option value="'+safe(v)+'">'+safe(v)+'</option>').join('');
  if(values.includes(current))$('resource').value=current;
- $('skillField').hidden=!profession;
- $('skillNote').textContent=profession==='leather'?'Matches the approximate minimum skill for local beasts.':profession==='fish'?'Matches estimated baseline fishing skill where known.':'Shows zones with at least one accessible node.';
+ updateSkillControls();
 }
 function render(){
- const q=$('search').value.trim().toLowerCase(), lev=$('level').value?Number($('level').value):null, fac=$('faction').value, prof=$('profession').value, skl=prof&&$('skill').value?Number($('skill').value):null, res=$('resource').value.toLowerCase(), kind=$('kind').value, sort=$('sort').value;
- visible=zones.filter(z=>{
+ const q=$('search').value.trim().toLowerCase(), lev=$('level').value?Number($('level').value):null, fac=$('faction').value, prof=$('profession').value, w=gatherWindow(prof), skl=w?.upper??null, res=$('resource').value.toLowerCase(), kind=$('kind').value, sort=$('sort').value;
+ updateSkillControls();
+ const candidates=zones.filter(z=>{
  if(region&&z.region!==region)return false;
  if(fac&&z.side!==fac&&(fac==='C'||z.side!=='C'))return false;
  const b=band(z.quest);
  if(lev!==null&&(!b||lev<b[0]||lev>b[1]))return false;
  if(q&&!JSON.stringify(z).toLowerCase().includes(q)&&!zoneTrainers(z).some(t=>trainerMatches(t,q)))return false;
  if(kind&&!z.notables.some(n=>n.startsWith(kind+':'))&&!(kind==='Trainer'&&zoneTrainers(z).length))return false;
- if(res&&!([...z.ore,...z.herbs,...z.leather,z.fish].some(v=>v.toLowerCase().includes(res))))return false;
- if(prof==='ore'||prof==='herbs'){if(!known(z[prof]))return false;if(skl!==null&&!z[prof].some(v=>(!res||v.toLowerCase()===res)&&(prof==='ore'?ore:herbs)[v]!=null&&(prof==='ore'?ore:herbs)[v]<=skl))return false;}
- if(prof==='leather'){if(!known(z.leather))return false; const sb=skband(z);if(skl!==null&&(!sb||sb[0]>skl))return false;}
- if(prof==='fish'){if(z.fish==='—'||z.fish==='?')return false; if(skl!==null&&(fishbase(z)===null||fishbase(z)>skl))return false;}
+ if(!selectedResource(z,prof,res))return false;
+ if(w&&w.lower>w.upper)return false;
+ return true;
+ });
+ const levelFishing=prof==='fish'&&$('fishGoal').value==='level';
+ const reliableAvailable=levelFishing&&w&&candidates.some(z=>fishingData(z)&&w.upper>=fishingData(z).reliable);
+ visible=candidates.filter(z=>{
+ if(prof==='ore'||prof==='herbs'){if(!matchingNodes(z,prof,w,res).length)return false;}
+ if(prof==='leather'){if(!known(z.leather))return false; const sb=skband(z);if(w&&(!sb||sb[0]>w.upper||sb[1]<w.lower))return false;}
+ if(prof==='fish'){const f=fishingData(z);if(!w)return !!f||(z.fish!=='—'&&z.fish!=='?');if(!f||f.cast>w.upper)return false;if(levelFishing&&reliableAvailable&&f.reliable>w.upper)return false;}
  return true
  }).sort((a,b)=>{if(sort==='name')return a.name.localeCompare(b.name);let x=band(a.quest),y=band(b.quest);if(!x&&!y)return a.name.localeCompare(b.name);if(!x)return 1;if(!y)return -1;return (sort==='high'?y[0]-x[0]:x[0]-y[0])||a.name.localeCompare(b.name)});
+ const name={ore:'Mining',herbs:'Herbalism',leather:'Skinning',fish:'Fishing'}[prof];
+ const futureOnly=w&&['ore','herbs'].includes(prof)?candidates.filter(z=>!visible.includes(z)&&upcomingNodes(z,prof,w,res).length):[];
+ // In leveling mode, offer the next reported reliable-catch tier separately.
+ const nextFishTier=prof==='fish'&&w?Math.min(...candidates.map(fishingData).filter(f=>f&&f.reliable>w.upper).map(f=>f.reliable)):Infinity;
+ const nextFishZones=prof==='fish'&&w&&levelFishing&&Number.isFinite(nextFishTier)?candidates.filter(z=>!visible.includes(z)&&fishingData(z)?.reliable===nextFishTier):[];
+ const future=prof==='fish'?nextFishZones:futureOnly;
+ $('upcomingSection').hidden=!future.length;
+ $('upcomingTitle').textContent=prof==='fish'?'Next reliable fishing tier · '+nextFishTier:'Upcoming-only zones · '+(w?w.upper+1:'')+'–'+(w?w.next:'');
+ $('upcomingDescription').textContent=prof==='fish'?'These waters become reliable at the next effective-skill tier. Some are already castable, but catches may escape.':'These zones have upcoming matching resources but none in your current focus. Plan ahead; the listed resources are not yet farmable.';
+ $('upcomingList').innerHTML=future.map(z=>'<div class="upcoming-card"><h3>'+safe(z.name)+'</h3><div class="sub">'+safe(regionNames[z.region])+' · '+safe(z.quest.replace('-','–'))+'</div>'+(prof==='fish'?fishingText(z,w):tokenGroup(upcomingNodes(z,prof,w,res),prof==='ore'?ore:herbs,prof==='ore'?'ore':'',true))+'</div>').join('');
+
+ $('skillSummary').hidden=!w;
+ if(w){
+ if(w.lower>w.upper)$('skillSummary').innerHTML='<strong>Check your skill range.</strong> Minimum resource skill cannot exceed current gathering skill.';
+ else if(prof==='fish'){
+ const reliableCount=visible.filter(z=>fishingData(z)?.reliable<=w.upper).length;
+ let nextNote=w.base>=300?'Base skill is at the normal 300 cap.':w.base>=225?'At 225, complete Nat Pagle’s Artisan quest before progressing to 300.':w.base>=125?'At skill 125, the Expert book unlocks training beyond 150.':w.base>=50?'At skill 50, learn Journeyman before you hit 75.':'Learn Apprentice from a fishing trainer.';
+ $('skillSummary').innerHTML='<strong>Fishing · '+w.base+' base + '+w.bonus+' bonus = '+w.upper+' effective</strong> · '+visible.length+' '+(levelFishing?'leveling options':'fishable zones')+' · '+reliableCount+' with reliable catches. '+(levelFishing&&!reliableAvailable?'No reliable waters match yet; showing castable options. A lure can help. ':'')+'Successful catches count toward skill at any level of water; harder water does not speed up leveling. '+safe(nextNote)+(future.length?' <a href="#upcomingSection">Next reliable tier ('+future.length+' zones)</a>.':'');
+ }else{
+ $('skillSummary').innerHTML='<strong>'+safe(name)+' · farm now '+w.lower+'–'+w.upper+'</strong> · '+visible.length+' matching '+(visible.length===1?'zone':'zones')+'. '+(['ore','herbs'].includes(prof)?(w.next>w.upper?'Upcoming '+(w.upper+1)+'–'+w.next+' is shown for planning only. ':'')+'Resource requirements are not guaranteed skill-up colors. '+(future.length?'<a href="#upcomingSection">Upcoming-only zones ('+future.length+')</a>.':''):'Estimated beast skill ranges overlap your focus.');
+ }
+ }
  $('count').textContent=visible.length+' of '+zones.length+' entries';$('printTitle').textContent=(regionNames[region]||'All regions')+' · '+visible.length+' entries';
  $('list').innerHTML=visible.length?visible.map(z=>{
  const fn=(key,cl,label)=>'<div class="flight '+cl+'"><span>'+label+'</span><strong>'+z[key].length+'</strong></div>';
  const fl=(key,cl,label)=>z[key].length?'<div><strong class="'+cl+'">'+label+'</strong> '+safe(z[key].join('; '))+'</div>':'';
- const fish=z.fish==='—'?'No known regular fishing waters':z.fish.startsWith('?')?'Skill unverified'+(z.fish.length>1?': '+z.fish.slice(2):''):z.fish.replace(';',' skill (est.) —');
- return '<article class="zone"><div class="zone-head"><div><h2 class="zone-name">'+safe(z.name)+(special.has(z.name)?'<span class="new">New in Forever</span>':'')+'</h2><div class="zone-meta">'+safe(regionNames[z.region])+' · <span class="'+z.side+'">'+factionNames[z.side]+'</span>'+(z.group!=='-'?' · Group Finder '+safe(z.group):'')+'</div></div><div class="level">'+safe(z.quest.replace('-','–'))+'<sub>'+(z.quest==='City'?'Capital':'Quest levels')+'</sub></div></div><div class="detail"><div class="unit"><div class="section"><b>Mining</b>'+listTokens(z.ore,ore,'ore',prof==='ore',skl)+'</div><b>Skinning</b><p>'+safe(skinText(z))+'</p><p class="muted">'+(known(z.leather)?safe(z.leather.join(', ')):'No confirmed materials')+'</p></div><div class="unit"><div class="section"><b>Herbalism</b>'+listTokens(z.herbs,herbs,'',prof==='herbs',skl)+'</div><b>Fishing</b><p>'+safe(fish)+'</p></div><div class="unit"><b>Flight points</b><div class="flights">'+fn('alliance','A','Alliance')+fn('horde','H','Horde')+fn('neutral','N','Shared')+'</div><div class="flight-names">'+fl('alliance','A','A:')+fl('horde','H','H:')+fl('neutral','N','N:')+'</div></div></div><div class="notables"><b>Notables</b><ul>'+z.notables.map(n=>{let [k,...rest]=n.split(':');return '<li><span class="type '+k.toLowerCase()+'">'+safe(k)+'</span>'+safe(rest.join(':').trim())+'</li>'}).join('')+'</ul><a class="maplink" href="https://wowforevermap.com/" target="_blank" rel="noopener">World map</a></div>'+zoneTrainerBlock(z)+'</article>';
+ const fish=fishingText(z,prof==='fish'?w:null);
+ return '<article class="zone"><div class="zone-head"><div><h2 class="zone-name">'+safe(z.name)+(special.has(z.name)?'<span class="new">New in Forever</span>':'')+'</h2><div class="zone-meta">'+safe(regionNames[z.region])+' · <span class="'+z.side+'">'+factionNames[z.side]+'</span>'+(z.group!=='-'?' · Group Finder '+safe(z.group):'')+'</div></div><div class="level">'+safe(z.quest.replace('-','–'))+'<sub>'+(z.quest==='City'?'Capital':'Quest levels')+'</sub></div></div><div class="detail"><div class="unit"><div class="section"><b>Mining</b>'+focusedTokens(z,'ore',ore,'ore',prof,w,res)+'</div><b>Skinning</b><p>'+safe(skinText(z))+'</p><p class="muted">'+(known(z.leather)?safe(z.leather.join(', ')):'No confirmed materials')+'</p></div><div class="unit"><div class="section"><b>Herbalism</b>'+focusedTokens(z,'herbs',herbs,'',prof,w,res)+'</div><b>Fishing</b>'+fish+'</div><div class="unit"><b>Flight points</b><div class="flights">'+fn('alliance','A','Alliance')+fn('horde','H','Horde')+fn('neutral','N','Shared')+'</div><div class="flight-names">'+fl('alliance','A','A:')+fl('horde','H','H:')+fl('neutral','N','N:')+'</div></div></div><div class="notables"><b>Notables</b><ul>'+z.notables.map(n=>{let [k,...rest]=n.split(':');return '<li><span class="type '+k.toLowerCase()+'">'+safe(k)+'</span>'+safe(rest.join(':').trim())+'</li>'}).join('')+'</ul><a class="maplink" href="https://wowforevermap.com/" target="_blank" rel="noopener">World map</a></div>'+zoneTrainerBlock(z)+'</article>';
  }).join(''):'<div class="empty">No entries match. Try clearing a filter or using a broader resource search.</div>';
 }
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{region=b.dataset.region;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));render()}));
-['level','faction','skill','resource','kind','sort','search'].forEach(id=>$(id).addEventListener('input',render));
+['level','faction','skill','skillFocus','minSkill','upcomingRange','fishGoal','fishBonus','resource','kind','sort','search'].forEach(id=>$(id).addEventListener('input',render));
 $('profession').addEventListener('change',()=>{updateResources();render()});
-$('reset').addEventListener('click',()=>{['level','faction','profession','skill','resource','kind','search'].forEach(id=>$(id).value='');$('sort').value='level';updateResources();render()});
+$('reset').addEventListener('click',()=>{['level','faction','profession','skill','minSkill','fishBonus','resource','kind','search'].forEach(id=>$(id).value='');$('skillFocus').value='50';$('upcomingRange').value='25';$('fishGoal').value='all';$('sort').value='level';updateResources();render()});
 $('mobile').addEventListener('click',()=>{const open=$('sidebar').classList.toggle('open');$('mobile').setAttribute('aria-expanded',String(open))});
 $('print').addEventListener('click',()=>{if(trainerMode){window.print();return}const open=$('sources').open;$('sources').open=true;window.print();$('sources').open=open});
 $('csv').addEventListener('click',()=>{
  if(trainerMode){exportTrainers();return}
- const h=['Continent','Zone','Quest level','Group Finder','Faction','Mining nodes (skill)','Herbs (skill)','Skinning skill (est.)','Skinning materials','Fishing (est.)','Alliance flight count','Horde flight count','Shared flight count','Alliance stops','Horde stops','Shared stops','Notables'];
- let rs=visible.map(z=>[regionNames[z.region],z.name,z.quest,z.group,factionNames[z.side],z.ore.map(x=>x+(ore[x]!=null?' ('+ore[x]+')':'')).join('; '),z.herbs.map(x=>x+(herbs[x]!=null?' ('+herbs[x]+')':'')).join('; '),skinText(z),z.leather.join('; '),z.fish,z.alliance.length,z.horde.length,z.neutral.length,z.alliance.join('; '),z.horde.join('; '),z.neutral.join('; '),z.notables.join('; ')]);
+ const prof=$('profession').value,w=gatherWindow(prof),res=$('resource').value.toLowerCase();
+ const exportedNodes=(z,p)=>prof===p&&w?matchingNodes(z,p,w,res):z[p];
+ const h=['Continent','Zone','Quest level','Group Finder','Faction','Mining nodes (skill)','Herbs (skill)','Skinning skill (est.)','Skinning materials','Fishing catches','Fishing cast skill (reported)','Fishing reliable skill (reported)','Alliance flight count','Horde flight count','Shared flight count','Alliance stops','Horde stops','Shared stops','Notables'];
+ let rs=visible.map(z=>[regionNames[z.region],z.name,z.quest,z.group,factionNames[z.side],exportedNodes(z,'ore').map(x=>x+(ore[x]!=null?' ('+ore[x]+')':'')).join('; '),exportedNodes(z,'herbs').map(x=>x+(herbs[x]!=null?' ('+herbs[x]+')':'')).join('; '),skinText(z),z.leather.join('; '),z.fish,fishingData(z)?.cast??'',fishingData(z)?.reliable??'',z.alliance.length,z.horde.length,z.neutral.length,z.alliance.join('; '),z.horde.join('; '),z.neutral.join('; '),z.notables.join('; ')]);
  const csv=[h,...rs].map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n');const u=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'}));const a=document.createElement('a');a.href=u;a.download='Azeroth_Field_Guide.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)
 });
 $('legend').innerHTML=[[ore,'Mining nodes'],[herbs,'Herbs']].map(([o,t])=>'<section><h3>'+t+'</h3>'+Object.entries(o).map(([k,v])=>'<span>'+safe(k)+' <strong>'+safe(v??'?')+'</strong></span>').join('')+'</section>').join('');
